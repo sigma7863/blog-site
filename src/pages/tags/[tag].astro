@@ -20,7 +20,7 @@ export async function getStaticPaths() {
 
 const { tag } = Astro.params;
 const { posts } = Astro.props;
-const sortedPosts = posts.sort((a: { data: { date: number; }; }, b: { data: { date: number; }; }) => b.data.date.valueOf() - a.data.date.valueOf());
+const sortedPosts = posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
 <BaseLayout title={`Posts tagged with "${tag}"`}>
@@ -31,7 +31,7 @@ const sortedPosts = posts.sort((a: { data: { date: number; }; }, b: { data: { da
     </div>
     
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {sortedPosts.map((post: { data: { title: string; date: Date; tags: string[]; image: string; }; slug: string; }) => (
+      {sortedPosts.map((post) => (
         <BlogCard
           title={post.data.title}
           date={post.data.date}

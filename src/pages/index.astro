@@ -6,7 +6,7 @@ import BlogCard from '../components/BlogCard.astro';
 const blogPosts = await getCollection('blog');
 const posts = await getCollection('posts');
 const allContent = [...blogPosts.map(p => ({ ...p, collection: 'blog' })), ...posts.map(p => ({ ...p, collection: 'posts' }))];
-const sortedContent = allContent.sort((a: { data: { date: number; }; }, b: { data: { date: number; }; }) => b.data.date.valueOf() - a.data.date.valueOf());
+const sortedContent = allContent.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
 <BaseLayout title="My Blog - Home">
@@ -19,7 +19,7 @@ const sortedContent = allContent.sort((a: { data: { date: number; }; }, b: { dat
       </div>
     ) : (
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {sortedContent.map((item: { data: { title: string; date: Date; tags: string[]; image: string; }; slug: string; collection: string; }) => (
+        {sortedContent.map((item) => (
           <BlogCard
             title={item.data.title}
             date={item.data.date}

@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const allPosts = await getCollection('posts');
-const sortedPosts = allPosts.sort((a: { data: { date: number; }; }, b: { data: { date: number; }; }) => b.data.date.valueOf() - a.data.date.valueOf());
+const sortedPosts = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 const formatDate = (date: Date) => {
   const year = date.getFullYear();
@@ -23,7 +23,7 @@ const formatDate = (date: Date) => {
       </div>
     ) : (
       <ul class="space-y-6">
-        {sortedPosts.map((post: { slug: any; data: { title: any; date: Date; description: any; tags: any[]; }; }) => (
+        {sortedPosts.map((post) => (
           <li class="border-l-4 border-blue-500 pl-6 py-2 hover:bg-slate-900/50 transition-colors rounded-r">
             <a href={`/posts/${post.slug}`} class="block group no-underline">
               <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
