@@ -1,0 +1,48 @@
+---
+title: "TailwindCSSの便利なTips"
+date: 2025-09-30
+tags: ["tailwindcss", "css", "styling"]
+description: "TailwindCSSを使う際の便利なテクニックとTips"
+---
+
+# TailwindCSSのTips
+
+TailwindCSSを効果的に使うためのTipsをいくつか紹介します。
+
+## 1. カスタムカラーの追加
+
+`tailwind.config.js`でカスタムカラーを定義できます：
+
+```javascript
+theme: {
+  extend: {
+    colors: {
+      'custom-blue': '#3b82f6',
+    },
+  },
+}
+```
+
+## 2. レスポンシブデザイン
+
+TailwindCSSのブレークポイントを使って簡単にレスポンシブデザインを実装：
+
+```html
+<div class="text-sm md:text-base lg:text-lg">
+  レスポンシブテキスト
+</div>
+```
+
+## 3. ダークモード
+
+`dark:`プレフィックスを使ってダークモードのスタイルを定義：
+
+```html
+<div class="bg-white dark:bg-gray-900">
+  コンテンツ
+</div>
+```
+
+## まとめ
+
+TailwindCSSは強力で柔軟なユーティリティファーストCSSフレームワークです。

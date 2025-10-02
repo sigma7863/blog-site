@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogCard from '../components/BlogCard.astro';
+
+const blogPosts = await getCollection('blog');
+const posts = await getCollection('posts');
+const allContent = [...blogPosts.map(p => ({ ...p, collection: 'blog' })), ...posts.map(p => ({ ...p, collection: 'posts' }))];
+const sortedContent = allContent.sort((a: { data: { date: number; }; }, b: { data: { date: number; }; }) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title="My Blog - Home">
+  <div class="max-w-7xl mx-auto">
+    <h1 class="text-4xl font-bold mb-8 text-center">Latest Content</h1>
+    
+    {sortedContent.length === 0 ? (
+      <div class="text-center py-16">
+        <p class="text-gray-400 text-lg">No content yet. Start writing!</p>
+      </div>
+    ) : (
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {sortedContent.map((item: { data: { title: string; date: Date; tags: string[]; image: string; }; slug: string; collection: string; }) => (
+          <BlogCard
+            title={item.data.title}
+            date={item.data.date}
+            tags={item.data.tags}
+            image={item.data.image}
+            slug={item.slug}
+            collection={item.collection}
+          />
+        ))}
+      </div>
+    )}
+  </div>
+</BaseLayout>

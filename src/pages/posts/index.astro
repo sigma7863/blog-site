@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const allPosts = await getCollection('posts');
+const sortedPosts = allPosts.sort((a: { data: { date: number; }; }, b: { data: { date: number; }; }) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const formatDate = (date: Date) => {
+  const year = date.getFullYear();
+  const month = date.getMonth() + 1;
+  const day = date.getDate();
+  return `${year}-${month}-${day}`;
+};
+---
+
+<BaseLayout title="My Blog - All Posts">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl font-bold mb-8">All Posts</h1>
+    
+    {sortedPosts.length === 0 ? (
+      <div class="py-16">
+        <p class="text-gray-400 text-lg">No posts yet. Start writing!</p>
+      </div>
+    ) : (
+      <ul class="space-y-6">
+        {sortedPosts.map((post: { slug: any; data: { title: any; date: Date; description: any; tags: any[]; }; }) => (
+          <li class="border-l-4 border-blue-500 pl-6 py-2 hover:bg-slate-900/50 transition-colors rounded-r">
+            <a href={`/posts/${post.slug}`} class="block group no-underline">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                <h2 class="text-xl font-semibold text-blue-400 group-hover:text-blue-500 transition-colors">
+                  {post.data.title}
+                </h2>
+                <time class="text-sm text-gray-400 whitespace-nowrap">
+                  {formatDate(post.data.date)}
+                </time>
+              </div>
+              {post.data.description && (
+                <p class="text-gray-400 text-sm mb-2">{post.data.description}</p>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</BaseLayout>

@@ -1,0 +1,144 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  date: Date;
+  tags: string[];
+  image?: string;
+}
+
+const { title, date, tags, image } = Astro.props;
+
+const formatDate = (date: Date) => {
+  const year = date.getFullYear();
+  const month = date.getMonth() + 1;
+  const day = date.getDate();
+  return `${year}-${month}-${day}`;
+};
+---
+
+<BaseLayout title={title}>
+  <article class="max-w-3xl mx-auto px-4">
+    <header class="mb-8">
+      {image && (
+        <div class="aspect-video overflow-hidden rounded-lg mb-6 border border-slate-800">
+          <img
+            src={image}
+            alt={title}
+            class="w-full h-full object-cover"
+          />
+        </div>
+      )}
+      <h1 class="text-4xl font-bold mb-4">{title}</h1>
+      <div class="flex flex-wrap items-center gap-4 text-gray-400">
+        <time class="text-sm">
+          {formatDate(date)}
+        </time>
+        {tags.length > 0 && (
+          <div class="flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <a
+                href={`/tags/${tag}`}
+                class="text-xs px-3 py-1 bg-blue-900/30 text-blue-400 rounded-full border border-blue-500/30 hover:bg-blue-900/50 hover:border-blue-400 transition-colors"
+              >
+                {tag}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </header>
+    
+    <div class="prose prose-invert prose-blue max-w-none">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  // MDX/Markdown内のすべてのリンクを新しいタブで開く
+  document.addEventListener('DOMContentLoaded', () => {
+    const proseLinks = document.querySelectorAll('.prose a');
+    proseLinks.forEach((link) => {
+      const href = link.getAttribute('href');
+      // 外部リンク（http/httpsで始まる）または絶対URLの場合
+      if (href && (href.startsWith('http://') || href.startsWith('https://'))) {
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener noreferrer');
+      }
+    });
+  });
+</script>
+
+<style is:global>
+  @reference "../styles/global.css";
+  
+  .prose {
+    @apply text-gray-300;
+  }
+  
+  .prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+    @apply text-blue-400 font-bold mt-12 mb-6;
+  }
+  
+  .prose h1 {
+    @apply text-3xl;
+  }
+  
+  .prose h2 {
+    @apply text-2xl;
+  }
+  
+  .prose h3 {
+    @apply text-xl;
+  }
+  
+  .prose p {
+    @apply mb-4 leading-relaxed;
+  }
+  
+  .prose a {
+    @apply text-blue-500 hover:text-blue-400 underline;
+  }
+  
+  .prose code {
+    @apply bg-slate-900 px-2 py-1 rounded text-blue-400 text-sm;
+  }
+  
+  .prose pre {
+    @apply bg-slate-900 border border-slate-800 rounded-lg p-4 overflow-x-auto mb-4;
+  }
+  
+  .prose pre code {
+    @apply bg-transparent p-0;
+  }
+  
+  .prose ul, .prose ol {
+    @apply mb-4 ml-6;
+  }
+  
+  .prose li {
+    @apply mb-2;
+  }
+  
+  .prose blockquote {
+    @apply border-l-4 border-blue-500 pl-4 italic my-4;
+  }
+  
+  .prose img {
+    @apply rounded-lg border border-slate-800 my-6;
+  }
+  
+  .prose table {
+    @apply w-full border-collapse my-6;
+  }
+  
+  .prose th, .prose td {
+    @apply border border-slate-800 px-4 py-2;
+  }
+  
+  .prose th {
+    @apply bg-slate-900 font-bold text-blue-400;
+  }
+</style>

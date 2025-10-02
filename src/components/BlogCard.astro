@@ -1,0 +1,54 @@
+---
+interface Props {
+  title: string;
+  date: Date;
+  tags: string[];
+  image?: string;
+  slug: string;
+  collection?: string;
+}
+
+const { title, date, tags, image, slug, collection = 'blog' } = Astro.props;
+
+const formatDate = (date: Date) => {
+  const year = date.getFullYear();
+  const month = date.getMonth() + 1;
+  const day = date.getDate();
+  return `${year}-${month}-${day}`;
+};
+---
+
+<article class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden hover:border-blue-500 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20">
+  <a href={`/${collection}/${slug}`} class="block no-underline">
+    {image ? (
+      <div class="aspect-video overflow-hidden bg-slate-800">
+        <img
+          src={image}
+          alt={title}
+          class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+        />
+      </div>
+    ) : (
+      <div class="aspect-video bg-gradient-to-br from-blue-900 to-slate-800 flex items-center justify-center">
+        <span class="text-4xl text-blue-400/30">📝</span>
+      </div>
+    )}
+    <div class="p-6">
+      <h2 class="text-xl font-bold mb-2 text-blue-400 hover:text-blue-500 transition-colors">
+        {title}
+      </h2>
+      <time class="text-sm text-gray-400 block mb-3">
+        {formatDate(date)}
+      </time>
+      {tags.length > 0 && (
+        <div class="flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <span class="text-xs px-3 py-1 bg-blue-900/30 text-blue-400 rounded-full border border-blue-500/30">
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  </a>
+</article>
